@@ -194,7 +194,7 @@
         <div class="container">
             <h1>Finally. Mindfulness That Works With Screaming Kids.</h1>
             <p>You don't need an hour of silence. You need 5 minutes that actually fit your chaotic life.</p>
-            <a href="#checkout" class="cta-button">Get the Chaos-Proof Toolkit</a>
+            <a href="https://buy.stripe.com/test_fZufZg2OtgcQ6yrfZh04800" class="cta-button">Get the Chaos-Proof Toolkit</a>
         </div>
     </div>
 
@@ -224,7 +224,7 @@
                 <li>Stop feeling guilty and start feeling grounded - even in the chaos</li>
             </ul>
             <div style="text-align: center; margin-top: 40px;">
-                <a href="#checkout" class="cta-button">Yes, I Want This</a>
+                <a href="https://buy.stripe.com/test_fZufZg2OtgcQ6yrfZh04800" class="cta-button">Yes, I Want This</a>
             </div>
         </div>
     </section>
@@ -272,7 +272,7 @@
             <h2>Get Started Today</h2>
             <div class="price"><span style="text-decoration: line-through; opacity: 0.6; font-size: 0.6em;">$47</span> $37</div>
             <p class="price-subtext">One-time payment. Instant access.<br>Less than one therapy session. Less than a month of Calm Premium.<br>But actually designed for parents who don't have time for either.</p>
-            <button id="checkout-button" class="cta-button">Get the Chaos-Proof Mindfulness Toolkit</button>
+            <a href="https://buy.stripe.com/test_fZufZg2OtgcQ6yrfZh04800" class="cta-button">Get the Chaos-Proof Mindfulness Toolkit</a>
         </div>
     </section>
 
@@ -284,25 +284,6 @@
         </div>
     </footer>
 
-    <!-- Stripe Integration -->
-    <script src="https://js.stripe.com/v3/"></script>
-    <script>
-        const stripe = Stripe('pk_test_51JT8ZSBdXB9Sy9VvCxJ8rYGZqN8FaKxWpQgJVYmKT9jW5tLBpXH7kNmQ0Rv1sG2fB3nP4oL6mK8jW9xT5yA7bC00dE2fG1hI');
-        
-        document.getElementById('checkout-button').addEventListener('click', async () => {
-            const response = await fetch('/create-checkout-session', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_1TNFl9BdXB9Sy9Vvl6oIqHPR' })
-            });
-            
-            const session = await response.json();
-            const result = await stripe.redirectToCheckout({ sessionId: session.id });
-            
-            if (result.error) {
-                alert(result.error.message);
-            }
-        });
-    </script>
+
 </body>
 </html>
